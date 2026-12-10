@@ -1,0 +1,11 @@
+**/node_modules
+.git
+.local
+.env
+*.log
+front
+scripts
+backend/dist
+backend/test
+**/*.md
+backend/.env

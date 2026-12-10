@@ -1,0 +1,42 @@
+{
+  "name": "cardless-sab",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Plataforma Cardless SAB: backend (hexagonal, TypeORM + Oracle) y front (Expo / React Native)",
+  "workspaces": [
+    "backend"
+  ],
+  "scripts": {
+    "install:all": "npm install && npm install --prefix front",
+    "install:backend": "npm install -w backend",
+    "install:front": "npm install --prefix front",
+
+    "dev": "node scripts/dev.js",
+    "dev:backend": "node scripts/dev.js --backend",
+    "dev:front": "node scripts/dev.js --front",
+    "dev:oracle": "node scripts/dev.js --oracle",
+    "dev:reset": "node scripts/dev.js --reset-data",
+
+    "backend:test": "npm test -w backend",
+    "backend:typecheck": "npm run typecheck -w backend",
+    "backend:build": "npm run build -w backend",
+    "backend:start": "npm start -w backend",
+
+    "front:start": "npm start --prefix front",
+    "front:web": "npm run web --prefix front",
+    "front:android": "npm run android --prefix front",
+    "front:ios": "npm run ios --prefix front",
+
+    "test": "npm run backend:test",
+    "front:typecheck": "npm run typecheck --prefix front",
+    "typecheck": "npm run backend:typecheck && npm run front:typecheck",
+    "build": "npm run backend:build"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "pino-pretty": "^13.2.0"
+  }
+}
